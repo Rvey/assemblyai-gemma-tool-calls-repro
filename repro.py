@@ -3,9 +3,9 @@
 
 Standard library only. Needs ASSEMBLYAI_API_KEY (and OPENROUTER_API_KEY for --target openrouter).
 
-  python3 repro.py single --tries 20                      # one request, text-first rule: tool call leaks into content
-  python3 repro.py convo --rules none --convos 8          # full calls, agent prompt as-is
-  python3 repro.py convo --rules fix --convos 8           # same, with the fix rules appended
+  python3 repro.py single --tries 40                      # one request, text-first rule: tool call leaks into content
+  python3 repro.py convo --rules none --convos 6          # full calls, agent prompt as-is
+  python3 repro.py convo --rules fix --convos 6           # same, with the fix rules appended
   python3 repro.py convo --script questions --rules fix   # questions-only caller: crm must stay quiet
 
 Every request is written to results/<run>.jsonl with its X-Request-Id.
@@ -64,7 +64,8 @@ def stream(target, model, messages, tools):
         "model": model or t["model"], "messages": messages, "temperature": 1.0, "max_tokens": 1000,
         "stream": True, "tools": tools, **t["extra"],
     }).encode()
-    headers = {"Authorization": "Bearer " + os.environ[t["key_env"]], "Content-Type": "application/json"}
+    key = os.environ.get(t["key_env"]) or exit(f"Set {t['key_env']} first.")
+    headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json"}
     for attempt in range(8):
         conn = http.client.HTTPSConnection(t["host"], context=ssl.create_default_context(), timeout=60)
         t0 = time.perf_counter()
@@ -73,12 +74,14 @@ def stream(target, model, messages, tools):
         request_id = resp.getheader("X-Request-Id") or resp.getheader("x-generation-id")
         if resp.status == 429:
             resp.read()
-            time.sleep(min(30.0, float(resp.getheader("Retry-After") or 2 ** attempt)))
+            retry_after = resp.getheader("Retry-After") or ""
+            time.sleep(min(30.0, float(retry_after) if retry_after.isdigit() else 2.0 ** attempt))
             continue
         if resp.status != 200:
             return {"status": resp.status, "error": resp.read()[:500].decode(errors="replace"), "request_id": request_id}
         text, calls, finish, ttft = [], {}, None, None
-        for raw in resp.read().decode().splitlines():
+        for line in resp:  # read the SSE stream as it arrives, so ttft_s is the real time to first token
+            raw = line.decode().strip()
             if not raw.startswith("data:") or raw[5:].strip() in ("", "[DONE]"):
                 continue
             for ch in json.loads(raw[5:]).get("choices") or []:
@@ -94,7 +97,8 @@ def stream(target, model, messages, tools):
                     slot["arguments"] += fn.get("arguments") or ""
                 finish = ch.get("finish_reason") or finish
         return {"status": 200, "request_id": request_id, "text": "".join(text),
-                "tool_calls": [calls[k] for k in sorted(calls)], "finish_reason": finish, "ttft_s": ttft}
+                "tool_calls": [calls[k] for k in sorted(calls)], "finish_reason": finish, "ttft_s": ttft,
+                "total_s": time.perf_counter() - t0}
     return {"status": 429, "error": "rate limited after retries", "request_id": request_id}
 
 

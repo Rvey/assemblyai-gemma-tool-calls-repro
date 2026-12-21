@@ -74,9 +74,9 @@ When text came first, other responses did parse correctly (the call arrived in `
 
 On the questions-only call with the fix (4 conversations), `crm` fired only on the one line that carries a detail ("I am looking to rent a two bedroom apartment"), `check_availability` on "Can I come and see one this week?", and every goodbye ended with `end_call`.
 
-For reference, Claude Haiku 5.5 (OpenRouter) with the prompt as-is called `crm` on 23-32 of the matching turns in the same harness. With the fix, Gemma's time to the first speakable sentence was p50 0.79 s against 2.25 s for Haiku, measured from AWS us-east-1, including the tool round trip.
+For reference, in our internal benchmark (same agent prompt and tools), Claude Haiku 5.5 via OpenRouter with the prompt as-is called `crm` on 23-32 of the matching turns. In that benchmark, with the fix, Gemma's time to the first speakable sentence was p50 0.79 s against 2.25 s for Haiku, measured from our servers in AWS us-east-1 and including the tool round trip. `repro.py` records `ttft_s` and `total_s` per request, but these latency figures come from the internal benchmark, not from the run files here.
 
-Run files: `evidence/runs/`.
+Run files: `evidence/runs/` (these record only `total_s`, the full response time).
 
 ## The fix
 
@@ -97,7 +97,7 @@ The cost: a turn that saves a detail now takes two requests (tool call, then rep
 
 1. Is the tool call in `delta.content` (issue 1) a known issue with the Gemma 4 tool parser on this deployment? Is a fix planned, and can text followed by a tool call in the same response be supported?
 2. Is there a recommended `tool_choice` or chat-template setting for Gemma 4 that improves tool-use adherence?
-3. Is `assemblyai-gemma-4-31b` the speculative-decoding deployment from your Gemma 4 blog post, and is it separate from the Bedrock `gemma-4-31b` in the models list?
+3. Is `assemblyai-gemma-4-31b` the speculative-decoding deployment from your [Gemma 4 blog post](https://www.assemblyai.com/blog/assemblyai-gemma-4-31b), and is it separate from the Bedrock `gemma-4-31b` in the models list?
 
 ## License
 
