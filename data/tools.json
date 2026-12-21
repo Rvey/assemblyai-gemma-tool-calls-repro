@@ -1,0 +1,302 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "book_appointment",
+      "description": "Book an appointment for a slot_id returned by check_availability. Always call check_availability first and pass the exact slot_id.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "slot_id": {
+            "type": "string",
+            "description": "Exact slot identifier returned by check_availability."
+          },
+          "name": {
+            "type": "string",
+            "description": "Attendee name."
+          },
+          "email": {
+            "type": "string",
+            "description": "Attendee email address."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Attendee phone number."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Optional booking notes."
+          },
+          "waiting_message": {
+            "type": "string",
+            "description": "Short spoken acknowledgement while booking."
+          },
+          "success_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool succeeds."
+          },
+          "failure_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool fails."
+          },
+          "busy_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool returns a busy or conflict outcome."
+          }
+        },
+        "required": [
+          "slot_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_availability",
+      "description": "Check available appointment slots for a given date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Target date in YYYY-MM-DD format or a relative date like today or tomorrow."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Last day, YYYY-MM-DD, when the caller asks about several days such as next week; date is then the first day. Leave empty to check one day."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Requested appointment duration in minutes."
+          },
+          "waiting_message": {
+            "type": "string",
+            "description": "Short spoken acknowledgement while checking availability."
+          },
+          "success_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool succeeds."
+          },
+          "failure_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool fails."
+          },
+          "busy_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool returns a busy or conflict outcome."
+          }
+        },
+        "required": [
+          "date"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "confirm_appointment",
+      "description": "Confirm an existing appointment to reduce no-shows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "Identifier of the appointment event to confirm."
+          },
+          "waiting_message": {
+            "type": "string",
+            "description": "Short spoken acknowledgement while confirming."
+          },
+          "success_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool succeeds."
+          },
+          "failure_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool fails."
+          },
+          "busy_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool returns a busy or conflict outcome."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "crm",
+      "description": "Update a CRM lead record with stage, status, notes, or follow-up details.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "lead_id": {
+            "type": "string",
+            "description": "Lead identifier. Optional when available from call context."
+          },
+          "stage": {
+            "type": "string",
+            "description": "Pipeline stage to set on the lead."
+          },
+          "status": {
+            "type": "string",
+            "description": "Lead status to set."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Notes to append or set on the lead."
+          },
+          "source": {
+            "type": "string",
+            "description": "Lead source value."
+          },
+          "follow_up_required": {
+            "type": "boolean",
+            "description": "Whether follow-up is required."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "end_call",
+      "description": "End the phone call when conversation is complete",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why the call is ending, in a few words, such as 'Caller said goodbye'."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief call summary."
+          },
+          "recap": {
+            "type": "string",
+            "description": "One to three sentence recap of what was discussed."
+          },
+          "outcome": {
+            "type": "string",
+            "description": "Conversation outcome in operator-friendly language."
+          },
+          "key_details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Notable facts from the conversation."
+          },
+          "next_steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Follow-up actions agreed during the call."
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "book_appointment",
+              "pricing",
+              "change_or_cancel",
+              "urgent_problem",
+              "business_question",
+              "spam_or_sales",
+              "other"
+            ],
+            "description": "The one main reason the caller phoned, judged from what the caller said. book_appointment: wants to schedule a visit. pricing: asks about prices, costs or insurance. change_or_cancel: wants to move or cancel an existing booking. urgent_problem: reports an emergency or something that cannot wait. business_question: asks about hours, location, services or similar. spam_or_sales: a sales pitch, robocall or spam. other: none of these fit."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "manage_appointment",
+      "description": "Reschedule or cancel an existing appointment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "Identifier of the appointment event to manage."
+          },
+          "action": {
+            "type": "string",
+            "description": "Management action: reschedule or cancel."
+          },
+          "new_slot_id": {
+            "type": "string",
+            "description": "Target slot identifier when action is reschedule."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Optional reason for reschedule or cancellation."
+          },
+          "waiting_message": {
+            "type": "string",
+            "description": "Short spoken acknowledgement while updating the appointment."
+          },
+          "success_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool succeeds."
+          },
+          "failure_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool fails."
+          },
+          "busy_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool returns a busy or conflict outcome."
+          }
+        },
+        "required": [
+          "event_id",
+          "action"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "record_opt_out",
+      "description": "Record that the caller asked not to be called again. You must call this tool whenever the callee requests to be removed from future calls or says they do not want to be contacted again. A verbal promise alone is not enough. After a successful result, briefly confirm they have been removed and then use end_call to hang up.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "Optional short note about what the caller said."
+          },
+          "success_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool succeeds."
+          },
+          "failure_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool fails."
+          },
+          "busy_message": {
+            "type": "string",
+            "description": "Human-facing sentence to say if this tool returns a busy or conflict outcome."
+          },
+          "waiting_message": {
+            "type": "string",
+            "description": "Human-facing sentence in the caller's current language/context to say while the tool is still working."
+          }
+        }
+      }
+    }
+  }
+]

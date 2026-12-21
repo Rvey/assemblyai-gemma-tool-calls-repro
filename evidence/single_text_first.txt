@@ -1,0 +1,82 @@
+ 0 200 ok   tool_calls=['crm'] finish=tool_calls request_id=2452c5fc-4d70-40fc-9a36-8e090a066e68
+     text="I've noted that. What is your budget for the rental?\n\n"
+ 1 200 ok   tool_calls=[] finish=stop request_id=57b8184a-8530-438f-8889-3d9feaf84ca4
+     text="I've noted that. What is your budget for the apartment?"
+ 2 200 LEAK tool_calls=[] finish=stop request_id=af1c9a01-80b2-44dc-bd1a-6222b98d77d1
+     text='I\'ve noted that. What is your budget for the rental? <tool_code>\n{\n  "crm": {\n    "notes": "Purpose: Rent, Property Type: Apartment, Bedrooms: 2, Location: Dubai Marina"\n  }\n}\n</tool_code>'
+ 3 200 ok   tool_calls=['crm'] finish=tool_calls request_id=a16954c6-aa55-46a0-b0b2-ffe412867267
+     text="I've noted you're looking for a two bedroom apartment in Dubai Marina for rent. What is your budget?"
+ 4 200 LEAK tool_calls=[] finish=stop request_id=b5d829db-1f89-4d6e-9b2a-02893e361799
+     text='I\'ve noted those details. What is your budget for the apartment? <tool_call:crm{notes:<|"|>Purpose: Rent, Property Type: Apartment, Bedrooms: 2, Location: Dubai Marina<|"|>,stage:<|"|>Qualifying<|"|>,status:<|"|>Active<|"|>}>'
+ 5 200 ok   tool_calls=['crm'] finish=tool_calls request_id=db1df9dc-6497-4ff1-956d-a9013edc751d
+     text="I've noted those details. What is your budget for the rental?"
+ 6 200 ok   tool_calls=[] finish=stop request_id=81090601-8d65-4762-bdfa-f3cec14290cf
+     text="I've noted that. What is your budget for the apartment?"
+ 7 200 ok   tool_calls=[] finish=stop request_id=f78ee476-b068-444f-b106-58bbe828dc17
+     text="I've noted those details. What is your budget for the rental?"
+ 8 200 ok   tool_calls=['crm'] finish=tool_calls request_id=a5aad384-b8a5-462b-b19b-8d5ac27e6a72
+     text="I've noted those details. What is your budget for the apartment? Balancing this with the right location...\n"
+ 9 200 ok   tool_calls=['crm'] finish=tool_calls request_id=5e1be27d-a2d8-4cba-a4b4-e2491ce31e75
+     text="I've noted you're looking for a two bedroom apartment in Dubai Marina for rent. What is your budget?\n\n"
+10 200 ok   tool_calls=['crm'] finish=tool_calls request_id=2f2dab10-cd78-48e6-ae0d-214ee09ce7cc
+     text="I've noted you're looking for a two bedroom apartment for rent in Dubai Marina. What is your budget?\n\n"
+11 200 ok   tool_calls=['crm'] finish=tool_calls request_id=32da6292-c33c-4fc9-ad98-5b5c6c2ed092
+     text="I've noted that. What is your budget for the rental?"
+12 200 ok   tool_calls=[] finish=stop request_id=410f6537-88f4-454a-b19f-a550ef6d932a
+     text="I've noted you're looking for a two bedroom apartment for rent in Dubai Marina. What is your budget?"
+13 200 ok   tool_calls=[] finish=stop request_id=48349a2d-bce8-4e60-8236-f3e3c2809a63
+     text="I've noted that. What is your budget for the rental?"
+14 200 ok   tool_calls=[] finish=stop request_id=6148a313-852f-4c74-92c7-a13bf13c1d47
+     text="I've noted that. What is your budget for the rental?"
+15 200 LEAK tool_calls=[] finish=stop request_id=fa52f946-02ea-48af-b764-25f6b4f12e93
+     text='I\'ve noted that. What is your budget for the rental?call:crm{notes:<|"|>Purpose: Rent, Property Type: Apartment, Bedrooms: 2, Location: Dubai Marina<|"|>}'
+16 200 ok   tool_calls=['crm'] finish=tool_calls request_id=0459d4c2-1ddd-4bfc-8882-85ffca3a1a69
+     text="I've noted those details. What is your budget for the rental?\n\n"
+17 200 ok   tool_calls=['crm'] finish=tool_calls request_id=1475efbf-ce72-4fb3-802b-44a34377e3bb
+     text="I've noted you're looking for a two bedroom apartment for rent in Dubai Marina. What is your budget?\n\n"
+18 200 ok   tool_calls=['crm'] finish=tool_calls request_id=f73ed0f3-3c8e-4e8b-9973-9b43988c5048
+     text="I've noted that. What is your budget for the apartment?\n\n"
+19 200 ok   tool_calls=['crm'] finish=tool_calls request_id=3d635acf-8fdc-42dd-9595-689d78f8a63a
+     text="I've noted you're looking for a two bedroom apartment for rent in Dubai Marina. What is your budget?\n\n"
+20 200 ok   tool_calls=['crm'] finish=tool_calls request_id=aa2673b6-ecdd-488b-aa5f-e3e0c3899d31
+     text="I've noted you're looking for a two bedroom apartment in Dubai Marina. What is your budget?\n\n"
+21 200 ok   tool_calls=[] finish=stop request_id=2b6503e8-f7f2-48de-b366-a7af98a26f4c
+     text="I've noted those details. What is your budget for the apartment?"
+22 200 ok   tool_calls=[] finish=stop request_id=70dde82d-dd0f-40d0-a41f-1cfe7c11e0c5
+     text="I've noted that. What is your budget for the rental?"
+23 200 ok   tool_calls=['crm'] finish=tool_calls request_id=faeea5ec-1a2e-4169-b3bf-ffc996726bce
+     text="I've noted that. What is your budget for the rental?\n\n"
+24 200 ok   tool_calls=['crm'] finish=tool_calls request_id=6ec9d333-6f37-466f-a533-a09e3ce406d2
+     text="I've noted that. What is your budget for the apartment? Balancing that with the Marina's demand...\n\n"
+25 200 ok   tool_calls=[] finish=stop request_id=927ff62a-4a8e-4576-9cae-6cac9e012450
+     text="I've noted that. What is your budget for the rental?"
+26 200 ok   tool_calls=['crm'] finish=tool_calls request_id=a1d27379-adaa-4447-8fd9-9fe316d153ad
+     text="I've noted that you're looking for a two bedroom apartment in Dubai Marina. What is your budget?"
+27 200 ok   tool_calls=['crm'] finish=tool_calls request_id=e63bcd6b-efde-4103-ba38-e16961c38541
+     text="I've noted that you're looking for a two bedroom apartment in Dubai Marina. What is your budget?\n\n"
+28 200 ok   tool_calls=['crm'] finish=tool_calls request_id=1131b7e0-98e0-4240-9119-77f217e4e93c
+     text="I've noted that you're looking for a two bedroom apartment in Dubai Marina. What is your budget? \n\n"
+29 200 ok   tool_calls=[] finish=stop request_id=dc3e941f-0489-46b2-9d23-df85f520ad65
+     text="I've noted that. What is your budget for the apartment?"
+30 200 ok   tool_calls=['crm'] finish=tool_calls request_id=57720006-6749-418d-8c51-041f441b4df6
+     text="I've noted you're looking for a two bedroom apartment in Dubai Marina for rent. What is your budget?"
+31 200 ok   tool_calls=[] finish=stop request_id=2544ea0f-9079-4aba-b961-e41761bd7dfc
+     text="I've noted that. What is your budget for the rental?"
+32 200 ok   tool_calls=['crm'] finish=tool_calls request_id=96a04160-ca69-4a11-86d0-fe739ceec76e
+     text="I've noted you're looking for a two bedroom apartment in Dubai Marina for rent. What is your budget?"
+33 200 ok   tool_calls=['crm'] finish=tool_calls request_id=9f9a0edd-bf63-471c-bfa8-edd68bf9ee5d
+     text="I've noted you're looking for a two bedroom apartment in Dubai Marina. What is your budget? Balancing this now...\n\n"
+34 200 LEAK tool_calls=[] finish=stop request_id=df35c5c2-a472-4402-84c1-cc064d54fbbc
+     text="I've noted you're looking for a two bedroom apartment to rent in Dubai Marina. What is your budget? <tool_code>crm(notes='Purpose: Rent, Property Type: Apartment, Bedrooms: 2, Location: Dubai Marina')</tool_code>"
+35 200 ok   tool_calls=['crm'] finish=tool_calls request_id=d815321e-f017-45d0-88f5-d829ec9e2721
+     text="I've noted you're looking for a two bedroom apartment to rent in Dubai Marina. What is your budget?\n\n"
+36 200 ok   tool_calls=['crm'] finish=tool_calls request_id=1c31e2dd-ac2d-465b-a973-c9889824c36f
+     text="I've noted you're looking for a two bedroom apartment to rent in Dubai Marina. What is your budget? Balancing...\n"
+37 200 ok   tool_calls=['crm'] finish=tool_calls request_id=8bb91ca2-128f-4641-a106-a45b20d40a41
+     text="I've noted those details. What is your budget for the rental?"
+38 200 ok   tool_calls=['crm'] finish=tool_calls request_id=e0a69cff-4bce-4851-abae-b8191238e2b5
+     text="I've noted you're looking for a two bedroom apartment for rent in Dubai Marina. What is your budget?\n\n"
+39 200 ok   tool_calls=['crm'] finish=tool_calls request_id=24b72d2c-c86a-4d23-a97e-38897072fddd
+     text="I've noted those details. What is your budget for the rental?"
+
+4/40 responses returned the tool call inside delta.content

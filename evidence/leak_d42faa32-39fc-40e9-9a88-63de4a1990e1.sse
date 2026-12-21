@@ -1,0 +1,40 @@
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}],"usage":{"prompt_tokens":5130,"total_tokens":5130,"completion_tokens":0,"completion_tokens_details":{"reasoning_tokens":0}},"prompt_token_ids":null,"prompt_text":null}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":"I"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5131,"completion_tokens":1,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":"'ve noted that you"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5136,"completion_tokens":6,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":"'re looking for a"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5141,"completion_tokens":11,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":" two bedroom"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5143,"completion_tokens":13,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":" apartment in Dubai Marina."},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5148,"completion_tokens":18,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":" What is your budget?"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5153,"completion_tokens":23,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":" "},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5154,"completion_tokens":24,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":"<tool_code"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5157,"completion_tokens":27,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":">crm("},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5160,"completion_tokens":30,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":"notes=\"Purpose"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5163,"completion_tokens":33,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":": rent"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5165,"completion_tokens":35,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":", Property"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5167,"completion_tokens":37,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":" Type"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5168,"completion_tokens":38,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":": apartment, Bedrooms:"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5173,"completion_tokens":43,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":" 2, Location:"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5178,"completion_tokens":48,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":" Dubai Marina\")</tool"},"logprobs":null,"finish_reason":null,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5183,"completion_tokens":53,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[{"index":0,"delta":{"content":"_code>"},"logprobs":null,"finish_reason":"stop","stop_reason":106,"token_ids":null}],"usage":{"prompt_tokens":5130,"total_tokens":5187,"completion_tokens":57,"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: {"id":"chatcmpl-b1e006e8029fbad4","object":"chat.completion.chunk","created":1797846663,"model":"assemblyai-gemma-4-31b","choices":[],"usage":{"prompt_tokens":5130,"total_tokens":5187,"completion_tokens":57,"prompt_tokens_details":{"cached_tokens":5088,"created_cache_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}},"system_fingerprint":"vllm-0.32.0-6006df14"}
+
+data: [DONE]
+
